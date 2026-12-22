@@ -1,0 +1,43 @@
+const { chromium } = require('playwright');
+const path=require('path');
+const assert=require('node:assert');
+const {pathToFileURL}=require('url');
+(async()=>{
+  const browser=await chromium.launch({channel:process.env.CHROME || 'chrome',headless:true});
+  try{
+    const page=await browser.newPage({viewport:{width:1340,height:980}});
+    const errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    const base=process.argv[2]||pathToFileURL(path.resolve('media/explorer.html')).href;
+    await page.goto(base,{waitUntil:'load'});
+    await page.waitForFunction(()=>typeof films!=='undefined'&&films.filter(Boolean).length===3,null,{timeout:10000});
+    assert.equal(await page.locator('#maps button').count(),108);
+    assert.equal(await page.locator('.chart').count(),4);
+    assert.equal(await page.locator('canvas').count(),3);
+    assert((await page.locator('#detail').innerText()).includes('恢复成功'));
+    await page.screenshot({path:'scratch/explorer.png',fullPage:true});
+    await page.locator('#play').click();
+    await page.waitForFunction(()=>frame>66);
+    await page.locator('#play').click();
+    await page.locator('[data-mode="1"]').click();
+    await page.locator('[data-id="35"]').first().click();
+    await page.selectOption('#seed','137');
+    await page.selectOption('#rep','4');
+    if(process.argv[2])await page.waitForFunction(()=>films.filter(Boolean).length===3);
+    await page.locator('#pulse').selectOption('0');
+    assert((await page.locator('#selection').textContent()).includes('test_35_04_0'));
+    if(process.argv[2])await page.waitForFunction(()=>films.filter(Boolean).length===3);
+    else assert.equal(await page.locator('canvas').count(),0);
+    await page.selectOption('#example','2');
+    await page.waitForFunction(()=>films.filter(Boolean).length===3);
+    assert.equal(await page.locator('.fail').count(),3);
+    await page.locator('.chart').first().click();
+    await page.setViewportSize({width:390,height:844});
+    await page.screenshot({path:'scratch/mobile.png',fullPage:true});
+    const report=await page.evaluate(()=>({width:document.documentElement.scrollWidth,info:Object.keys(cfg.info).length,images:Object.keys(cfg.films).length,time:frame}));
+    assert(report.width<=390);
+    assert.equal(report.info,5400);
+    assert.deepEqual(errors,[]);
+    console.log(report,'offline and interaction checks passed');
+  } finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

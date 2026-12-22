@@ -1,0 +1,5 @@
+control,tight,n,both,only_live,only_control,neither
+open,True,627,245,319,0,63
+open,False,273,214,0,2,57
+freeze,True,627,31,533,0,63
+freeze,False,273,32,182,0,59

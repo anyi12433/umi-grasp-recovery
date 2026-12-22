@@ -1,0 +1,10 @@
+uid,train_seed,arm,drop_local,success_local,recovered_local,xy_error_local,drop_main,success_main,recovered_main,xy_error_main
+test_19_00_0,17,A,False,True,False,0.3111453178534282,False,True,False,0.2846851771386376
+test_19_00_1,17,A,True,False,False,33.64501403429842,True,False,False,33.33767789371027
+test_18_00_1,17,A,True,False,False,32.871358161672404,True,False,False,33.79173255321449
+test_19_00_0,17,B,False,True,False,0.3045345456793669,False,True,False,0.257482374355856
+test_19_00_1,17,B,True,False,False,33.05747781802304,True,False,False,32.152573693644875
+test_18_00_1,17,B,True,False,False,33.0097794292582,True,False,False,33.1571190087795
+test_19_00_0,17,C,False,True,False,0.7394973719231683,False,True,False,0.7065176461008925
+test_19_00_1,17,C,False,True,True,0.662146656214273,False,True,True,0.8053040558223151
+test_18_00_1,17,C,True,False,False,33.096969378885085,True,False,False,34.05219948145794

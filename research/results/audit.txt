@@ -1,0 +1,7 @@
+Verified 140 episodes, 40 matched replacements with identical pre-onset tactile, state and command data.
+Pre-onset RGB differences <= 1 LSB: 1 / 71442432
+CPU load, arm, step, data-hash checks 17 single-input intervention max |delta| [0.0, 0.08746, 0.026932]
+CPU load, arm, step, data-hash checks 41 single-input intervention max |delta| [0.0, 0.015167, 0.310656]
+CPU load, arm, step, data-hash checks 83 single-input intervention max |delta| [0.0, 0.124104, 0.26774]
+CPU load, arm, step, data-hash checks 109 single-input intervention max |delta| [0.0, 0.118515, 0.209145]
+CPU load, arm, step, data-hash checks 137 single-input intervention max |delta| [0.0, 0.014662, 0.060369]

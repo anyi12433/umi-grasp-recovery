@@ -1,0 +1,6 @@
+preheld,tight,recovered,drop,other_fail,n
+False,False,False,12,0,56
+True,False,False,0,3,3
+True,False,True,0,0,214
+True,True,False,63,0,63
+True,True,True,0,0,564
